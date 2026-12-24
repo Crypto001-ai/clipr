@@ -15,21 +15,216 @@
       property="og:description"
       content="Trim, crop and compress a screen recording into an X-ready MP4 in one step, right in your browser."
     />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://clipr-cyan.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Clipr logo with the line: Make screen recordings ready for X in one step" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Clipr: X-ready demo videos in one step" />
+    <meta name="twitter:description" content="Trim, crop and compress a screen recording into an X-ready MP4 in one step, right in your browser." />
+    <meta name="twitter:image" content="https://clipr-cyan.vercel.app/og-image.png" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="./favicon.png" sizes="64x64" type="image/png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180" />
   </head>
   <body>
-    <a class="skip-link" href="#workspace">Skip to workspace</a>
+    <a class="skip-link" href="#landing-main">Skip to content</a>
 
+    <div class="landing" id="landing">
+      <header class="lp-header">
+        <div class="lp-wrap lp-header-in">
+          <a class="brand" href="./" data-home aria-label="Clipr home">
+            <img class="brand-logo" src="./clipr-logo.png" alt="Clipr" width="1211" height="435" />
+          </a>
+          <nav class="lp-nav" id="lp-nav" aria-label="Main">
+            <a href="#features">Features</a>
+            <a href="#how">How it works</a>
+            <a href="#faq">FAQ</a>
+            <a class="btn btn-primary lp-nav-cta" href="#editor" data-open-editor>Open Clipr</a>
+          </nav>
+          <div class="lp-header-actions">
+            <a class="btn btn-primary lp-open" href="#editor" data-open-editor>Open Clipr</a>
+            <button class="lp-menu-btn" id="lp-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="lp-nav">
+              <svg class="i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+              <svg class="i-close" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="landing-main">
+        <!-- Hero -->
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="lp-wrap hero-in">
+            <span class="hero-badge"><span class="dot"></span>100% in your browser - no upload</span>
+            <h1 id="hero-title">Make screen recordings ready for X <span class="hl">in one step</span></h1>
+            <p class="hero-sub">Trim the length, crop to horizontal, vertical or square, and compress into an MP4 that X likes. No installs, no login, and your video never leaves your device.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="#editor" data-open-editor>
+                Open editor
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+              </a>
+              <a class="btn btn-ghost btn-lg" href="#editor" data-try-sample>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                Try sample video
+              </a>
+            </div>
+            <p class="hero-note">Free to use · Works with MP4, WebM and MOV</p>
+
+            <div class="hero-shot">
+              <div class="hero-shot-glow" aria-hidden="true"></div>
+              <figure class="shot-frame">
+                <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span><em>clipr</em></div>
+                <img src="./editor-preview.png" alt="The Clipr editor with a sample screen recording loaded, a timeline for trimming, and format, crop and quality settings on the right" width="1920" height="1080" />
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- Features -->
+        <section class="lp-section" id="features" aria-labelledby="features-title">
+          <div class="lp-wrap">
+            <div class="sec-head">
+              <span class="eyebrow">Why Clipr</span>
+              <h2 id="features-title">One tool instead of three websites</h2>
+              <p>Everything you need to turn a raw screen recording into a clean clip for X, in one place.</p>
+            </div>
+            <div class="feat-grid">
+              <article class="feat">
+                <div class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16" /><path d="M8 4v6" /><path d="M16 4v6" /><rect x="4" y="13" width="16" height="7" rx="2" /></svg></div>
+                <h3>Trim, crop and compress in one go</h3>
+                <p>No need to jump between a trimmer, a cropper and a compressor. Set it all up once and export one time.</p>
+              </article>
+              <article class="feat">
+                <div class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg></div>
+                <h3>Runs on your device</h3>
+                <p>Your video is processed in your browser. Nothing is uploaded, and there is no login and no watermark.</p>
+              </article>
+              <article class="feat">
+                <div class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="11" height="12" rx="2" /><rect x="16.5" y="4" width="4.5" height="16" rx="1.5" /></svg></div>
+                <h3>Built for X video sizes</h3>
+                <p>Pick Horizontal 16:9, Vertical 9:16 or Square 1:1. Clipr saves an H.264 MP4 in the sizes X plays best.</p>
+              </article>
+              <article class="feat">
+                <div class="feat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 13l4-4" /><path d="M4 18a8 8 0 1 1 16 0" /><path d="M4 18h16" /></svg></div>
+                <h3>Instant size check</h3>
+                <p>See the estimated file size before you export. Clipr checks X's 20 minute and 512 MB limits for you.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- How it works -->
+        <section class="lp-section lp-alt" id="how" aria-labelledby="how-title">
+          <div class="lp-wrap">
+            <div class="sec-head">
+              <span class="eyebrow">How it works</span>
+              <h2 id="how-title">Ready for X in 3 steps</h2>
+            </div>
+            <ol class="how-grid">
+              <li class="how">
+                <span class="how-n">1</span>
+                <h3>Drop your video</h3>
+                <p>Drag in a screen recording or pick a file. You can also try the sample video.</p>
+              </li>
+              <li class="how">
+                <span class="how-n">2</span>
+                <h3>Pick length and crop</h3>
+                <p>Drag the timeline handles to cut the length. Choose horizontal, vertical or square, and drag to position the crop.</p>
+              </li>
+              <li class="how">
+                <span class="how-n">3</span>
+                <h3>Download, ready for X</h3>
+                <p>Click Export for X, then download your MP4 and post it.</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="lp-section" id="faq" aria-labelledby="faq-title">
+          <div class="lp-wrap lp-narrow">
+            <div class="sec-head">
+              <span class="eyebrow">FAQ</span>
+              <h2 id="faq-title">Questions people ask</h2>
+            </div>
+            <div class="faq-list">
+              <details class="faq">
+                <summary>Is Clipr really free?<span class="faq-plus" aria-hidden="true"></span></summary>
+                <p>Yes. Clipr is free to use. There is no sign up, no paid plan and no watermark on your video.</p>
+              </details>
+              <details class="faq">
+                <summary>Are my videos uploaded to a server?<span class="faq-plus" aria-hidden="true"></span></summary>
+                <p>No. Your video stays on your device. Clipr does all the work inside your browser, so nothing is sent anywhere.</p>
+              </details>
+              <details class="faq">
+                <summary>What video formats can I use?<span class="faq-plus" aria-hidden="true"></span></summary>
+                <p>MP4, WebM and MOV files work, plus other video types your browser can play. The export is always an MP4 (H.264) file, which is what X asks for.</p>
+              </details>
+              <details class="faq">
+                <summary>What are X's video limits?<span class="faq-plus" aria-hidden="true"></span></summary>
+                <p>On standard accounts, X allows videos up to 20 minutes long and up to 512 MB in size. Clipr shows an estimate and checks these limits before you export. Premium accounts can post longer videos.</p>
+              </details>
+              <details class="faq">
+                <summary>Does it work on my phone?<span class="faq-plus" aria-hidden="true"></span></summary>
+                <p>Yes, Clipr works in modern phone browsers. Short clips work best. Long or very large recordings can be slow or run out of memory on a phone, so a laptop is better for those.</p>
+              </details>
+              <details class="faq">
+                <summary>Why does a normal screen recording look blurry or fail on X?<span class="faq-plus" aria-hidden="true"></span></summary>
+                <p>Screen recordings are often very large, an odd shape, or saved in a format X has to convert again. That extra conversion can make text look soft, and a file that is too big or too long can fail to upload. Clipr trims, crops and saves your clip as an H.264 MP4 in a size X likes, so it uploads cleanly.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="lp-section cta-sec" aria-labelledby="cta-title">
+          <div class="lp-wrap">
+            <div class="cta">
+              <img class="cta-logo" src="./clipr-logo.png" alt="" width="1211" height="435" aria-hidden="true" />
+              <h2 id="cta-title">Ready to prep your next clip?</h2>
+              <p>Open Clipr, drop your recording and get an X-ready MP4 in one step.</p>
+              <a class="btn btn-primary btn-lg" href="#editor" data-open-editor>
+                Open Clipr
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="lp-footer">
+        <div class="lp-wrap lp-footer-in">
+          <div class="lp-footer-brand">
+            <a class="brand" href="./" data-home aria-label="Clipr home">
+              <img class="brand-logo" src="./clipr-logo.png" alt="Clipr" width="1211" height="435" />
+            </a>
+            <p>Clipr turns screen recordings into X-ready MP4 videos. Trim, crop and compress in one step, right in your browser.</p>
+          </div>
+          <nav class="lp-footer-links" aria-label="Footer">
+            <h3>Clipr</h3>
+            <a href="#features">Features</a>
+            <a href="#how">How it works</a>
+            <a href="#faq">FAQ</a>
+            <a href="#editor" data-open-editor>Open editor</a>
+          </nav>
+          <nav class="lp-footer-links" aria-label="Links">
+            <h3>More</h3>
+            <a href="https://github.com/Crypto001-ai/clipr" target="_blank" rel="noopener">GitHub</a>
+          </nav>
+        </div>
+        <div class="lp-wrap lp-footer-bottom">
+          <span>© 2026 Clipr</span>
+          <span>Your videos never leave your device.</span>
+        </div>
+      </footer>
+    </div>
+
+    <div class="app-shell" id="app-shell" hidden>
     <header class="topbar">
-      <a class="logo" href="./" aria-label="Clipr home">
-        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
-          <rect width="64" height="64" rx="15" fill="#14171b" />
-          <rect x="12" y="20" width="40" height="24" rx="5" fill="none" stroke="#e8eaed" stroke-width="4" />
-          <path d="M22 20v24M42 20v24" stroke="#e8eaed" stroke-width="3" />
-          <path d="M32 10v44" stroke="#b8f24a" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 5" />
-        </svg>
-        <span class="logo-text">Clipr</span>
+      <a class="logo" href="./" data-home aria-label="Clipr home" title="Back to the Clipr home page">
+        <img class="logo-img" src="./clipr-logo.png" alt="Clipr" width="1211" height="435" />
         <span class="logo-tag">Demo video preparer for X</span>
       </a>
       <div class="topbar-right">
@@ -129,10 +324,10 @@
             <div class="card-head"><h2>Ready for X</h2><span class="badge-ok" id="res-badge">Verified</span></div>
             <div class="res-preview" id="res-preview"><video id="res-video" controls playsinline loop></video></div>
             <dl class="res-stats">
-              <div><dt>Duration</dt><dd id="res-dur">–</dd></div>
-              <div><dt>Resolution</dt><dd id="res-res">–</dd></div>
-              <div><dt>Size</dt><dd id="res-size">–</dd></div>
-              <div><dt>Codec</dt><dd id="res-codec">–</dd></div>
+              <div><dt>Duration</dt><dd id="res-dur">-</dd></div>
+              <div><dt>Resolution</dt><dd id="res-res">-</dd></div>
+              <div><dt>Size</dt><dd id="res-size">-</dd></div>
+              <div><dt>Codec</dt><dd id="res-codec">-</dd></div>
             </dl>
             <a class="btn btn-primary btn-download" id="btn-download" download="clipr-export.mp4">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M4 19h16" /></svg>
@@ -211,6 +406,7 @@
       <span>Clipr trims, crops and compresses in one export. Videos never leave your device.</span>
       <span class="foot-limits">X limits used: up to 20 min and 512 MB per video on standard accounts · H.264 + AAC · 16:9, 9:16, 1:1</span>
     </footer>
+    </div>
 
     <script type="module" src="./src/main.js"></script>
   </body>

@@ -253,6 +253,8 @@ async function loadFile(file, displayName) {
   els.drop.hidden = true;
   els.editor.hidden = false;
   els.progress.hidden = true;
+  // A file dropped on the landing page opens the workspace.
+  if (appShellEl && appShellEl.hidden) goEditor();
 
   layoutPreview();
   renderAll();
@@ -911,3 +913,108 @@ els.cancel.addEventListener("click", () => {
 
 /* Debug/testing hook (read-only state snapshot). */
 window.__clipr = { state, cropRect, outputSize, estimateBytes };
+
+
+/* ---------------------------- landing page / workspace views ---------------------------- */
+/*
+ * The landing page is the default view. The workspace lives at #editor so the
+ * browser Back and Forward buttons move between the two views naturally.
+ */
+const landingEl = $("#landing");
+const appShellEl = $("#app-shell");
+const menuBtn = $("#lp-menu-btn");
+const lpNav = $("#lp-nav");
+let currentView = null;
+
+function setMenu(open) {
+  if (!menuBtn || !lpNav) return;
+  lpNav.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  menuBtn.querySelector(".i-menu").hidden = open;
+  menuBtn.querySelector(".i-close").hidden = !open;
+}
+
+function applyView(view) {
+  const editor = view === "editor";
+  landingEl.hidden = editor;
+  appShellEl.hidden = !editor;
+  document.body.classList.toggle("view-editor", editor);
+  if (currentView !== view) window.scrollTo(0, 0);
+  currentView = view;
+  if (editor) {
+    // The preview was hidden, so it needs a fresh layout pass.
+    requestAnimationFrame(() => layoutPreview());
+  }
+}
+
+function routeFromHash() {
+  const hash = location.hash;
+  if (hash === "#editor") {
+    applyView("editor");
+    return;
+  }
+  applyView("landing");
+  const id = hash.slice(1);
+  if (id) {
+    const target = document.getElementById(id);
+    if (target && landingEl.contains(target)) requestAnimationFrame(() => target.scrollIntoView());
+  }
+}
+
+function goEditor() {
+  if (location.hash !== "#editor") history.pushState(null, "", "#editor");
+  applyView("editor");
+}
+
+function goHome() {
+  if (location.hash) history.pushState(null, "", location.pathname + location.search);
+  applyView("landing");
+}
+
+document.addEventListener("click", (e) => {
+  const openBtn = e.target.closest("[data-open-editor]");
+  if (openBtn) {
+    e.preventDefault();
+    setMenu(false);
+    goEditor();
+    return;
+  }
+  const sampleBtn = e.target.closest("[data-try-sample]");
+  if (sampleBtn) {
+    e.preventDefault();
+    setMenu(false);
+    goEditor();
+    loadSample();
+    return;
+  }
+  const homeLink = e.target.closest("[data-home]");
+  if (homeLink) {
+    e.preventDefault();
+    setMenu(false);
+    goHome();
+    return;
+  }
+  const navLink = e.target.closest(".lp-nav a[href^='#']:not([data-open-editor])");
+  if (navLink) {
+    setMenu(false);
+    const id = navLink.getAttribute("href").slice(1);
+    const target = document.getElementById(id);
+    if (target) {
+      e.preventDefault();
+      history.pushState(null, "", "#" + id);
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+    return;
+  }
+  if (lpNav && lpNav.classList.contains("open") && !e.target.closest(".lp-nav") && !e.target.closest("#lp-menu-btn")) setMenu(false);
+});
+
+if (menuBtn) menuBtn.addEventListener("click", () => setMenu(!lpNav.classList.contains("open")));
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") setMenu(false);
+});
+window.addEventListener("popstate", routeFromHash);
+window.addEventListener("hashchange", routeFromHash);
+
+routeFromHash();

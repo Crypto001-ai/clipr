@@ -14,6 +14,8 @@ Clipr puts all three into one workspace and one **Export for X** button:
 2. **Crop** to Horizontal (16:9), Vertical (9:16) or Square (1:1), and drag the preview to choose which part of the frame stays.
 3. **Compress** to an H.264 MP4 sized for X, with an estimated file size shown before export.
 
+Clipr opens on a landing page that explains the tool, with features, a 3-step guide and an FAQ. The **Open Clipr**, **Open editor** and **Try sample video** buttons open the workspace, and clicking the logo in the workspace goes back to the landing page.
+
 Clipr is a static site. Video processing runs inside the browser with [FFmpeg compiled to WebAssembly](https://ffmpegwasm.netlify.app/), using the single-threaded core so it works on any static host without special cross-origin headers. There is no login, no server and no upload: the recording never leaves the device.
 
 ## Features
@@ -80,7 +82,14 @@ clipr/
 ├── docs/
 │   └── screenshot.png            # README screenshot
 ├── public/
-│   ├── favicon.svg               # Site icon
+│   ├── favicon.svg               # Site icon (brand mark on a dark rounded square)
+│   ├── favicon.png               # 64x64 PNG icon
+│   ├── favicon-32.png            # 32x32 PNG icon
+│   ├── apple-touch-icon.png      # 180x180 icon for iOS home screens
+│   ├── icon-192.png              # 192x192 app icon
+│   ├── clipr-logo.png            # Horizontal Clipr logo with transparent background
+│   ├── og-image.png              # 1200x630 social share image
+│   ├── editor-preview.png        # Screenshot of the editor shown on the landing page
 │   ├── ffmpeg/
 │   │   ├── ffmpeg-core.js        # FFmpeg WebAssembly engine (single thread)
 │   │   ├── ffmpeg-core.wasm
@@ -90,7 +99,7 @@ clipr/
 ├── src/
 │   ├── main.js                   # App state, preview, timeline, crop and export
 │   └── styles.css                # All styles and responsive rules
-├── index.html                    # Page markup and meta tags
+├── index.html                    # Landing page, workspace markup and meta tags
 ├── vite.config.js                # Vite config (relative base path)
 ├── package.json
 ├── package-lock.json
