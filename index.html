@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clipr: trim, crop and compress screen recordings for X</title>
+    <meta
+      name="description"
+      content="Clipr prepares screen recordings for X in one step: trim the length, crop to 16:9, 9:16 or 1:1, and compress to an H.264 MP4. Runs entirely in your browser, no upload, no login."
+    />
+    <meta name="theme-color" content="#0a0b0d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Clipr: X-ready demo videos in one step" />
+    <meta
+      property="og:description"
+      content="Trim, crop and compress a screen recording into an X-ready MP4 in one step, right in your browser."
+    />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">Skip to workspace</a>
+
+    <header class="topbar">
+      <a class="logo" href="./" aria-label="Clipr home">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="15" fill="#14171b" />
+          <rect x="12" y="20" width="40" height="24" rx="5" fill="none" stroke="#e8eaed" stroke-width="4" />
+          <path d="M22 20v24M42 20v24" stroke="#e8eaed" stroke-width="3" />
+          <path d="M32 10v44" stroke="#b8f24a" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 5" />
+        </svg>
+        <span class="logo-text">Clipr</span>
+        <span class="logo-tag">Demo video preparer for X</span>
+      </a>
+      <div class="topbar-right">
+        <span class="pill" title="Your video is processed on your device and never uploaded">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg>
+          <span class="pill-long">100% in your browser · no upload</span><span class="pill-short">On-device</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="workspace" id="workspace">
+      <!-- ============ Empty state ============ -->
+      <section class="drop" id="drop" aria-labelledby="drop-title">
+        <div class="drop-card" id="drop-card">
+          <div class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 16V4" /><path d="M7 9l5-5 5 5" /><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" /></svg>
+          </div>
+          <h1 id="drop-title">Drop a screen recording</h1>
+          <p class="drop-sub">Trim it, crop it for phones or desktop, and compress it into an X-ready MP4. One export, no separate tools.</p>
+          <div class="drop-actions">
+            <button class="btn btn-primary" id="btn-pick" type="button">Choose video</button>
+            <button class="btn btn-ghost" id="btn-sample" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+              Try sample recording
+            </button>
+          </div>
+          <p class="drop-hint">MP4, WebM or MOV · processed on your device, nothing is uploaded</p>
+          <p class="drop-error" id="drop-error" role="alert" hidden></p>
+          <input type="file" id="file-input" accept="video/*,.mp4,.webm,.mov,.m4v" hidden />
+        </div>
+
+        <ol class="steps" aria-label="How Clipr works">
+          <li><span class="step-n">1</span><div><strong>Load</strong><span>Drop a recording or try the sample.</span></div></li>
+          <li><span class="step-n">2</span><div><strong>Trim &amp; crop</strong><span>Pick a length, a format and the crop position.</span></div></li>
+          <li><span class="step-n">3</span><div><strong>Export for X</strong><span>One click writes an H.264 MP4 ready to post.</span></div></li>
+        </ol>
+      </section>
+
+      <!-- ============ Editor ============ -->
+      <section class="editor" id="editor" hidden>
+        <div class="stage-col">
+          <div class="file-bar">
+            <div class="file-meta">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M10 9.5v5l4-2.5z" /></svg>
+              <span class="file-name" id="file-name">recording.mp4</span>
+              <span class="file-stats" id="file-stats">0:30 · 1280×720 · 4.1 MB</span>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="btn-replace" type="button">Replace video</button>
+          </div>
+
+          <div class="stage" id="stage">
+            <div class="stage-inner" id="stage-inner">
+              <div class="frame" id="frame">
+                <video id="video" playsinline muted preload="auto"></video>
+                <div class="crop-hint" id="crop-hint" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="M8 9l-3 3 3 3" /><path d="M16 9l3 3-3 3" /></svg>
+                  Drag to reposition
+                </div>
+              </div>
+            </div>
+            <div class="stage-badge" id="stage-badge">16:9 · 1280×720</div>
+          </div>
+
+          <div class="transport">
+            <button class="icon-btn" id="btn-play" type="button" aria-label="Play selection">
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+            </button>
+            <span class="time" id="time-now">0:00.0</span>
+            <input class="scrub" id="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Playhead" />
+            <span class="time time-dim" id="time-dur">0:30.0</span>
+            <label class="loop"><input type="checkbox" id="loop" checked /> Loop selection</label>
+          </div>
+
+          <div class="timeline" id="timeline" aria-label="Trim timeline">
+            <div class="film" id="film" aria-hidden="true"></div>
+            <div class="shade shade-l" id="shade-l"></div>
+            <div class="shade shade-r" id="shade-r"></div>
+            <div class="sel" id="sel"></div>
+            <div class="playhead" id="playhead"></div>
+            <button class="handle handle-start" id="handle-start" type="button" role="slider" aria-label="Trim start" aria-valuemin="0"><span></span></button>
+            <button class="handle handle-end" id="handle-end" type="button" role="slider" aria-label="Trim end" aria-valuemin="0"><span></span></button>
+          </div>
+          <div class="trim-readout">
+            <span>Start <b id="lbl-start">0:00.0</b></span>
+            <span class="sel-len">Selection <b id="lbl-len">30.0 s</b></span>
+            <span>End <b id="lbl-end">0:30.0</b></span>
+          </div>
+
+          <div class="progress card" id="progress" hidden aria-live="polite">
+            <div class="prog-head"><span id="prog-label">Loading encoder…</span><b id="prog-pct">0%</b></div>
+            <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+            <button class="btn btn-ghost btn-sm" id="btn-cancel" type="button">Cancel</button>
+          </div>
+
+          <div class="result card" id="result" hidden aria-live="polite">
+            <div class="card-head"><h2>Ready for X</h2><span class="badge-ok" id="res-badge">Verified</span></div>
+            <div class="res-preview" id="res-preview"><video id="res-video" controls playsinline loop></video></div>
+            <dl class="res-stats">
+              <div><dt>Duration</dt><dd id="res-dur">–</dd></div>
+              <div><dt>Resolution</dt><dd id="res-res">–</dd></div>
+              <div><dt>Size</dt><dd id="res-size">–</dd></div>
+              <div><dt>Codec</dt><dd id="res-codec">–</dd></div>
+            </dl>
+            <a class="btn btn-primary btn-download" id="btn-download" download="clipr-export.mp4">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M4 19h16" /></svg>
+              Download MP4
+            </a>
+          </div>
+          <p class="side-error" id="side-error" role="alert" hidden></p>
+        </div>
+
+        <aside class="side" aria-label="Export settings">
+          <div class="card">
+            <div class="card-head"><h2>Length</h2><span class="card-note" id="len-note"></span></div>
+            <div class="seg seg-wrap" id="len-presets" role="group" aria-label="Length presets">
+              <button type="button" data-len="full">Full</button>
+              <button type="button" data-len="15">15 s</button>
+              <button type="button" data-len="30">30 s</button>
+              <button type="button" data-len="60">60 s</button>
+              <button type="button" data-len="140">2:20</button>
+            </div>
+            <p class="help">Drag the handles on the timeline for an exact cut. Presets keep the start point and cap the length.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>Format</h2></div>
+            <div class="formats" id="formats" role="radiogroup" aria-label="Output format">
+              <button type="button" role="radio" data-format="horizontal" aria-checked="true">
+                <span class="fmt-shape fmt-h"></span><strong>Horizontal</strong><small>16:9 · 1280×720</small>
+              </button>
+              <button type="button" role="radio" data-format="vertical" aria-checked="false">
+                <span class="fmt-shape fmt-v"></span><strong>Vertical</strong><small>9:16 · 720×1280</small>
+              </button>
+              <button type="button" role="radio" data-format="square" aria-checked="false">
+                <span class="fmt-shape fmt-s"></span><strong>Square</strong><small>1:1 · 720×720</small>
+              </button>
+            </div>
+            <div class="crop-ctl" id="crop-ctl">
+              <div class="crop-row">
+                <label for="crop-range" id="crop-label">Crop position</label>
+                <div class="seg seg-sm" id="crop-presets" role="group" aria-label="Crop position presets">
+                  <button type="button" data-pos="0">Left</button>
+                  <button type="button" data-pos="0.5">Center</button>
+                  <button type="button" data-pos="1">Right</button>
+                </div>
+              </div>
+              <input type="range" id="crop-range" min="0" max="100" value="50" step="1" />
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>Quality</h2></div>
+            <div class="seg" id="quality" role="group" aria-label="Quality">
+              <button type="button" data-q="high">High</button>
+              <button type="button" data-q="balanced" class="on">Balanced</button>
+              <button type="button" data-q="small">Small file</button>
+            </div>
+            <label class="check"><input type="checkbox" id="keep-audio" checked /> Keep audio if the recording has it</label>
+          </div>
+
+          <div class="card summary" id="summary">
+            <div class="sum-row"><span>Output</span><b id="sum-out">1280×720 · H.264 MP4</b></div>
+            <div class="sum-row"><span>Length</span><b id="sum-len">30.0 s</b></div>
+            <div class="sum-row"><span>Estimated size</span><b id="sum-size">≈ 9.4 MB</b></div>
+            <div class="sum-row sum-check" id="sum-check"><span>X upload check</span><b id="sum-ok">Within X limits</b></div>
+          </div>
+
+          <button class="btn btn-primary btn-export" id="btn-export" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M4 19h16" /></svg>
+            Export for X
+          </button>
+
+        </aside>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Clipr trims, crops and compresses in one export. Videos never leave your device.</span>
+      <span class="foot-limits">X limits used: up to 20 min and 512 MB per video on standard accounts · H.264 + AAC · 16:9, 9:16, 1:1</span>
+    </footer>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
